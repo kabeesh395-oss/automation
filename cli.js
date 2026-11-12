@@ -126,6 +126,7 @@ async function cmdBuild(idea) {
       console.log('\n✓ JARVIS Build Pipeline Succeeded!');
     } else {
       console.log('\n⚠ JARVIS Build Pipeline was interrupted or blocked.');
+      process.exitCode = 1;
     }
     return;
   }
@@ -134,6 +135,7 @@ async function cmdBuild(idea) {
   if (!state) { console.error('No project state found.'); process.exit(1); }
   const result = await executeTaskQueue(state);
   console.log(`✓ Tasks Execution: ${result.success ? 'Success' : 'Failed/Blocked'}`);
+  if (!result.success) process.exitCode = 1;
 }
 
 async function cmdTest() {
