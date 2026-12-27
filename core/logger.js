@@ -5,9 +5,11 @@
  */
 
 import { appendFileSync, existsSync, mkdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 
-const STATE_DIR = join(import.meta.dirname, '..', 'state');
+const STATE_DIR = process.env.JARVIS_STATE_DIR
+  ? resolve(process.env.JARVIS_STATE_DIR)
+  : join(import.meta.dirname, '..', 'state');
 const LOG_FILE = join(STATE_DIR, 'activity.log');
 const JSONL_FILE = join(STATE_DIR, 'activity.jsonl');
 

@@ -6,10 +6,12 @@
  */
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync, renameSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { join, dirname, resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
 
-const STATE_DIR = join(import.meta.dirname, '..', 'state');
+const STATE_DIR = process.env.JARVIS_STATE_DIR
+  ? resolve(process.env.JARVIS_STATE_DIR)
+  : join(import.meta.dirname, '..', 'state');
 const STATE_FILE = join(STATE_DIR, 'project_state.json');
 const ERROR_HISTORY_FILE = join(STATE_DIR, 'error_history.json');
 

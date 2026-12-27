@@ -11,9 +11,10 @@
 
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { resolve } from 'node:path';
+import { isAbsolute, resolve } from 'node:path';
+import { tmpdir } from 'node:os';
 import {
-  createProjectState, saveState, loadState, ensureStateDir,
+  createProjectState, saveState, loadState, ensureStateDir, STATE_DIR,
   recordError, hasFixBeenAttempted, getAttemptCount
 } from '../core/state-manager.js';
 import {
@@ -31,6 +32,14 @@ import { ORCHESTRATOR_PHASES, initProject, resumeProject } from '../core/orchest
 import { MockAIProvider } from '../core/ai/mock-provider.js';
 
 const ROOT = resolve(import.meta.dirname, '..');
+
+describe('Test Runtime Isolation', () => {
+  it('stores test runtime state outside the tracked repository state directory', () => {
+    assert.ok(isAbsolute(STATE_DIR));
+    assert.notEqual(STATE_DIR, resolve(ROOT, 'state'));
+    assert.ok(STATE_DIR.startsWith(tmpdir()), `${STATE_DIR} should be a temporary test directory`);
+  });
+});
 
 // --- 1. State Machine & Persistence ---
 
